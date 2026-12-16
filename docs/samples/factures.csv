@@ -1,0 +1,5 @@
+facture_id,client_id,montant,date_facture,statut
+F001,C001,100.00,2024-01-15,payee
+F002,C002,250.50,2024-02-10,payee
+F003,C003,50.00,2024-03-01,envoyee
+F004,C999,75.00,2024-03-15,envoyee
