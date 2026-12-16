@@ -1,0 +1,5 @@
+client_id,cin,email,montant_ht,montant_ttc,date_facture,date_paiement
+C001,AB123456,alice@example.com,100.00,120.00,2024-01-15,2024-01-20
+C002,CD789012,bob@example.com,250.50,300.60,2024-02-10,2024-02-08
+C003,,charlie@example,50.00,60.00,2024-03-01,
+C004,EF345678,diana@example.com,75.00,90.00,2024-03-15,2024-03-20

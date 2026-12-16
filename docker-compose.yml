@@ -1,0 +1,49 @@
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: audit
+      POSTGRES_PASSWORD: audit
+      POSTGRES_DB: audit
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U audit -d audit"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  api:
+    build: ./backend
+    env_file:
+      - ./backend/.env
+    environment:
+      DATABASE_URL: postgresql+psycopg://audit:audit@db:5432/audit
+      STORAGE_ROOT: /data/storage
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./backend:/app
+      - storage:/data/storage
+    depends_on:
+      db:
+        condition: service_healthy
+
+  front:
+    build: ./frontend
+    environment:
+      - VITE_API_PROXY_TARGET=http://api:8000
+    ports:
+      - "5173:5173"
+    volumes:
+      - ./frontend:/app
+      - front_node_modules:/app/node_modules # ← la ligne qui règle le problème
+    depends_on:
+      - api
+
+volumes:
+  pgdata:
+  storage:
+  front_node_modules:
